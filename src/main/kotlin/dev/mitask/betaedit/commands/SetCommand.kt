@@ -7,7 +7,6 @@ import com.mojang.brigadier.context.CommandContext
 import dev.mitask.betaedit.BetaEdit
 import dev.mitask.betaedit.data.BlockInfo
 import dev.mitask.betaedit.data.HistoryEdit
-import dev.mitask.betaedit.data.User
 import dev.mitask.betaedit.util.Cuboid
 import net.glasslauncher.glassbrigadier.api.argument.tileid.BlockId
 import net.glasslauncher.glassbrigadier.api.argument.tileid.BlockIdArgumentType.getTileId
@@ -44,11 +43,7 @@ class SetCommand : CommandProvider {
 
     fun set(context: CommandContext<GlassCommandSource>): Int {
         val block: BlockId = getTileId(context, "id")
-        val user = BetaEdit.users[context.source.player?.name ?: ""]
-        if(user == null) {
-            context.source.sendFeedback("§cSomething went wrong! (User == null)")
-            return 1
-        }
+        val user = BetaEdit.getUser(context.source.player?.name!!)
         val blockName = if(block.numericId == 0) "Air" else BlockRegistry.INSTANCE.get(block.id)?.translatedName ?: "Unknown"
 
         if(user.pos1 == null || user.pos2 == null) {
@@ -91,7 +86,7 @@ class SetCommand : CommandProvider {
     fun setWithMeta(context: CommandContext<GlassCommandSource>): Int {
         val meta: Int = getInteger(context, "meta")
         val block: BlockId = getTileId(context, "id")
-        val user = BetaEdit.users[context.source.player?.name ?: ""] ?: User()
+        val user = BetaEdit.getUser(context.source.player?.name!!)
         val blockName = if(block.numericId == 0) "Air" else BlockRegistry.INSTANCE.get(block.id)?.translatedName ?: "Unknown"
 
         if(user.pos1 == null || user.pos2 == null) {

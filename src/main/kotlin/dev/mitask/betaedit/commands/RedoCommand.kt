@@ -26,11 +26,7 @@ class RedoCommand : CommandProvider {
     }
 
     fun redo(context: CommandContext<GlassCommandSource>): Int {
-        val user = BetaEdit.users[context.source.player?.name ?: ""]
-        if(user == null) {
-            context.source.sendFeedback("§cSomething went wrong! (User == null)")
-            return 1
-        }
+        val user = BetaEdit.getUser(context.source.player?.name!!)
 
         val world = (context.getSource())?.world!!
         val cuboid = Cuboid(user.pos1!!, user.pos2!!)

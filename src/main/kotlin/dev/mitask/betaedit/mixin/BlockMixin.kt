@@ -1,8 +1,7 @@
 package dev.mitask.betaedit.mixin
 
-import dev.mitask.betaedit.BetaEdit.Companion.users
+import dev.mitask.betaedit.BetaEdit
 import dev.mitask.betaedit.BetaEdit.Companion.wandIdentifier
-import dev.mitask.betaedit.data.User
 import net.minecraft.block.Block
 import net.minecraft.entity.player.PlayerEntity
 import net.minecraft.util.math.Vec3i
@@ -17,12 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo
 class BlockMixin {
     @Inject(method = ["onBlockBreakStart"], at = [At("HEAD")])
     private fun onBlockBreakStart(world: World?, x: Int, y: Int, z: Int, player: PlayerEntity, cir: CallbackInfo?) {
-        var user = users[player.name]
-
-        if (user == null) {
-            user = User()
-            users[player.name] = user
-        }
+        val user = BetaEdit.getUser(player.name)
 
         val item = player.hand ?: return
         if (!item.stationNbt.getBoolean(wandIdentifier.toString())) return

@@ -1,8 +1,7 @@
 package dev.mitask.betaedit.mixin
 
-import dev.mitask.betaedit.BetaEdit.Companion.users
+import dev.mitask.betaedit.BetaEdit
 import dev.mitask.betaedit.BetaEdit.Companion.wandIdentifier
-import dev.mitask.betaedit.data.User
 import net.minecraft.entity.player.PlayerEntity
 import net.minecraft.item.Item
 import net.minecraft.item.ItemStack
@@ -18,12 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
 internal class ItemMixin {
     @Inject(method = ["useOnBlock"], at = [At("HEAD")])
     private fun useOnBlock(stack: ItemStack, player: PlayerEntity, world: World?, x: Int, y: Int, z: Int, side: Int, cir: CallbackInfoReturnable<Boolean?>?) {
-        var user = users[player.name]
-
-        if (user == null) {
-            user = User()
-            users[player.name] = user
-        }
+        val user = BetaEdit.getUser(player.name)
 
         val item = player.hand ?: return
         if (!item.stationNbt.getBoolean(wandIdentifier.toString())) return

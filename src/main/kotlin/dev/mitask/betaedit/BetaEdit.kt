@@ -14,6 +14,8 @@ class BetaEdit {
         val users: MutableMap<String, User> = mutableMapOf()
         val namespace = Namespace.resolve()
         val wandIdentifier: Identifier = Identifier.of(namespace, "wand")
+
+        fun getUser(playerName: String): User = users.getOrPut(playerName) { User() }
     }
 
     @EventListener
@@ -22,6 +24,7 @@ class BetaEdit {
         event.register(FillCommand())
 
         event.register(WandCommand())
+        event.register(ClearCommand())
         event.register(SetCommand())
         event.register(UndoCommand())
         event.register(RedoCommand())

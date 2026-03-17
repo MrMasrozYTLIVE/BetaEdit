@@ -3,7 +3,6 @@ package dev.mitask.betaedit.commands
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.context.CommandContext
 import dev.mitask.betaedit.BetaEdit
-import dev.mitask.betaedit.data.User
 import net.glasslauncher.glassbrigadier.api.argument.coordinate.CoordinateArgumentType
 import net.glasslauncher.glassbrigadier.api.argument.coordinate.CoordinateArgumentType.getCoordinate
 import net.glasslauncher.glassbrigadier.api.command.CommandProvider
@@ -31,11 +30,7 @@ class Pos2Command : CommandProvider {
     fun execute(context: CommandContext<GlassCommandSource>): Int {
         val player = context.source.player ?: return 1
 
-        var user = BetaEdit.users[player.name]
-        if(user == null) {
-            user = User()
-            BetaEdit.users[player.name] = user
-        }
+        val user = BetaEdit.getUser(player.name)
 
         var pos: Vec3i? = null
         try {

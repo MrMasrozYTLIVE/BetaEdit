@@ -2,10 +2,10 @@ import java.net.URI
 
 plugins {
 	id("maven-publish")
-	id("fabric-loom") version "1.9.2"
-	id("babric-loom-extension") version "1.9.3"
+	id("fabric-loom") version "1.15.5"
+	id("babric-loom-extension") version "1.15.3"
     kotlin("jvm")
-    kotlin("kapt") version "2.2.10-RC"
+    kotlin("kapt") version "2.3.10"
 }
 
 //noinspection GroovyUnusedAssignment
@@ -16,21 +16,6 @@ group = project.properties["maven_group"] as String
 
 loom {
 //	accessWidenerPath = file("src/main/resources/examplemod.accesswidener")
-
-	runs {
-		// If you want to make a testmod for your mod, right click on src, and create a new folder with the same name as source() below.
-		// Intellij should give suggestions for testmod folders.
-		register("testClient") {
-			source("test")
-			client()
-			configurations.transitiveImplementation
-		}
-		register("testServer") {
-			source("test")
-			server()
-			configurations.transitiveImplementation
-		}
-	}
 }
 
 repositories {
@@ -51,11 +36,16 @@ repositories {
 	}
 }
 
+val modApiInclude: Configuration by configurations.dependencyScope("modApiInclude")
+
+configurations.modApi { extendsFrom(modApiInclude) }
+configurations.include { extendsFrom(modApiInclude) }
+
 dependencies {
 	minecraft("com.mojang:minecraft:b1.7.3")
 	mappings("net.glasslauncher:biny:${project.properties["yarn_mappings"]}:v2")
 	modImplementation("net.fabricmc:fabric-loader:${project.properties["loader_version"]}")
-    modImplementation("net.fabricmc:fabric-language-kotlin:1.13.5+kotlin.2.2.10")
+    modApiInclude("net.fabricmc:fabric-language-kotlin:1.13.9+kotlin.2.3.10")
 
 	implementation("org.apache.logging.log4j:log4j-core:2.17.2")
 
@@ -83,8 +73,8 @@ dependencies {
 	// https://github.com/Glass-Series/Always-More-Items
 	modImplementation("net.glasslauncher.mods:AlwaysMoreItems:${project.properties["alwaysmoreitems_version"]}")
     // https://github.com/Glass-Series/Glass-Essentials
-	modImplementation("net.glasslauncher.mods:glass_essentials:${project.properties["glassessentials_version"]}")
-	modImplementation("com.mojang:brigadier:1.3.10")
+    modApiInclude("net.glasslauncher.mods:GlassEssentials:${project.properties["glassessentials_version"]}")
+    modImplementation("com.mojang:brigadier:1.3.10")
 
     implementation(kotlin("stdlib-jdk8"))
 }
@@ -144,5 +134,5 @@ publishing {
 }
 
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(21)
 }

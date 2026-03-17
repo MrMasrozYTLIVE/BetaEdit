@@ -1,6 +1,7 @@
 package dev.mitask.betaedit.util
 
 import net.minecraft.util.math.Vec3i
+import net.modificationstation.stationapi.api.util.math.Vec2f
 import kotlin.math.max
 import kotlin.math.min
 
@@ -12,6 +13,10 @@ data class Cuboid(val pos1: Vec3i, val pos2: Vec3i) {
     val minZ: Int = min(pos1.z, pos2.z)
     val maxZ: Int = max(pos1.z, pos2.z)
     val volume: Long = (maxX - minX + 1L) * (maxY - minY + 1L) * (maxZ - minZ + 1L)
+
+    private val midX: Float = (maxX - minX) / 2.0F + minX
+    private val midZ: Float = (maxZ - minZ) / 2.0F + minZ
+    val center: Vec2f = Vec2f(midX, midZ)
 
     fun isInside(other: Cuboid): Boolean {
         if (minY > maxY) return false
