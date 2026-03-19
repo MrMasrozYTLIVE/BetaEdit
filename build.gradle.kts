@@ -84,11 +84,19 @@ configurations.all {
 }
 
 tasks.withType<ProcessResources> {
-	inputs.property("version", project.properties["version"])
+    val resources = mapOf(
+        "version" to version
+    )
+
+	inputs.properties(resources)
 
 	filesMatching("fabric.mod.json") {
-		expand(mapOf("version" to project.properties["version"]))
+		expand(resources)
 	}
+}
+
+tasks.withType<GenerateModuleMetadata> {
+    enabled = false
 }
 
 // ensure that the encoding is set to UTF-8, no matter what the system default is
@@ -103,11 +111,14 @@ java {
 	// if it is present.
 	// If you remove this line, sources will not be generated.
 	withSourcesJar()
+
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 tasks.withType<Jar> {
 	from("LICENSE") {
-		rename { "${it}_${project.properties["archivesBaseName"]}" }
+		rename { "${it}_${project.properties["archives_base_name"]}" }
 	}
 }
 
@@ -134,5 +145,5 @@ publishing {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(17)
 }

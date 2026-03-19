@@ -30,5 +30,6 @@ class BetaEdit {
         event.register(RedoCommand())
         event.register(Pos1Command())
         event.register(Pos2Command())
+        event.register(ReplaceCommand())
     }
 }
