@@ -72,8 +72,8 @@ dependencies {
 	modImplementation("net.glasslauncher.mods:ModMenu:${project.properties["modmenu_version"]}")
 	// https://github.com/Glass-Series/Always-More-Items
 	modImplementation("net.glasslauncher.mods:AlwaysMoreItems:${project.properties["alwaysmoreitems_version"]}")
-    // https://github.com/Glass-Series/Glass-Essentials
-    modApiInclude("net.glasslauncher.mods:GlassEssentials:${project.properties["glassessentials_version"]}")
+    // https://github.com/Glass-Series/Glass-Brigadier
+    modApiInclude("net.glasslauncher.mods:GlassBrigadier:${project.properties["glassessbrigadier_version"]}")
     modImplementation("com.mojang:brigadier:1.3.10")
 
     implementation(kotlin("stdlib-jdk8"))

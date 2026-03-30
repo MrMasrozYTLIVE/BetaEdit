@@ -33,7 +33,7 @@
 
   "depends": {
     "minecraft": "1.0.0-beta.7.3",
-    "glassessentials": "*",
+    "glassbrigadier": "*",
     "fabric-language-kotlin": ">=1.13.5+kotlin.2.2.10",
     "station-registry-api-v0": "*"
   }

@@ -6,8 +6,7 @@
   "mixins": [
     "AbstractBlockStateMixin",
     "BlockMixin",
-    "ItemMixin",
-    "WorldMixin"
+    "ItemMixin"
   ],
   "server": [
     "PlayerManagerMixin"
