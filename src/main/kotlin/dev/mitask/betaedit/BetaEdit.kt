@@ -31,5 +31,6 @@ class BetaEdit {
         event.register(Pos1Command())
         event.register(Pos2Command())
         event.register(ReplaceCommand())
+        event.register(WallsCommand())
     }
 }

@@ -38,16 +38,17 @@ class RedoCommand : CommandProvider {
         }
 
         BetaEdit.tasks.add(cuboid)
+        var affected = 0
         val time = measureTimeMillis {
             val meta = history.changedToMeta
 
             if(meta == null) {
                 history.blocks.forEach {
-                    world.setBlock(it.pos.x, it.pos.y, it.pos.z, history.changedToId)
+                    if(world.setBlock(it.pos.x, it.pos.y, it.pos.z, history.changedToId)) affected++
                 }
             } else {
                 history.blocks.forEach {
-                    world.setBlock(it.pos.x, it.pos.y, it.pos.z, history.changedToId, meta)
+                    if(world.setBlock(it.pos.x, it.pos.y, it.pos.z, history.changedToId, meta)) affected++
                 }
             }
         }
@@ -55,7 +56,7 @@ class RedoCommand : CommandProvider {
 
         sendFeedbackAndLog(
             context.getSource(),
-            "§aRedid ${cuboid.volume} blocks in ${if(time > 5000) "${time / 1000} seconds" else "$time ms"}"
+            "§aRedid $affected blocks in ${if(time > 5000) "${time / 1000} seconds" else "$time ms"}"
         )
 
         val subCuboids = cuboid.getSubCuboids()

@@ -2,6 +2,8 @@ pluginManagement {
     repositories {
         maven("https://maven.fabricmc.net/")
         maven ("https://maven.glass-launcher.net/babric")
+        maven("https://maven.firstdark.dev/releases")
+        maven("https://maven.firstdark.dev/snapshots")
         mavenCentral()
         gradlePluginPortal()
     }

@@ -38,16 +38,17 @@ class UndoCommand : CommandProvider {
         }
 
         BetaEdit.tasks.add(cuboid)
+        var affected = 0
         val time = measureTimeMillis {
             history.blocks.forEach {
-                world.setBlock(it.pos.x, it.pos.y, it.pos.z, it.blockId, it.meta)
+                if(world.setBlock(it.pos.x, it.pos.y, it.pos.z, it.blockId, it.meta)) affected++
             }
         }
         BetaEdit.tasks.remove(cuboid)
 
         sendFeedbackAndLog(
             context.getSource(),
-            "§aUndid ${cuboid.volume} blocks in ${if(time > 5000) "${time / 1000} seconds" else "$time ms"}"
+            "§aUndid $affected blocks in ${if(time > 5000) "${time / 1000} seconds" else "$time ms"}"
         )
 
         val subCuboids = cuboid.getSubCuboids()

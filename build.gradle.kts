@@ -6,6 +6,7 @@ plugins {
 	id("babric-loom-extension") version "1.15.3"
     kotlin("jvm")
     kotlin("kapt") version "2.3.10"
+    id("com.hypherionmc.modutils.modpublisher") version "2.1.8+snapshot.4"
 }
 
 //noinspection GroovyUnusedAssignment
@@ -54,10 +55,10 @@ dependencies {
 
 	// convenience stuff
 	// adds some useful annotations for data classes. does not add any dependencies
-	compileOnly("org.projectlombok:lombok:1.18.24")
-	annotationProcessor("org.projectlombok:lombok:1.18.24")
+    compileOnly("org.projectlombok:lombok:1.18.42")
+    annotationProcessor("org.projectlombok:lombok:1.18.42")
 
-	// adds some useful annotations for miscellaneous uses. does not add any dependencies, though people without the lib will be missing some useful context hints.
+    // adds some useful annotations for miscellaneous uses. does not add any dependencies, though people without the lib will be missing some useful context hints.
 	implementation("org.jetbrains:annotations:23.0.0")
 	implementation("com.google.guava:guava:33.2.1-jre")
 
@@ -73,7 +74,7 @@ dependencies {
 	// https://github.com/Glass-Series/Always-More-Items
 	modImplementation("net.glasslauncher.mods:AlwaysMoreItems:${project.properties["alwaysmoreitems_version"]}")
     // https://github.com/Glass-Series/Glass-Brigadier
-    modApiInclude("net.glasslauncher.mods:GlassBrigadier:${project.properties["glassessbrigadier_version"]}")
+    modApiInclude("net.glasslauncher.mods:GlassBrigadier:${project.properties["glassbrigadier_version"]}")
     modImplementation("com.mojang:brigadier:1.3.10")
 
     implementation(kotlin("stdlib-jdk8"))
@@ -142,6 +143,46 @@ publishing {
 			from(components["java"])
 		}
 	}
+}
+
+publisher {
+    apiKeys {
+        // Modrinth Token
+        modrinth(System.getenv("MODRINTH_TOKEN"))
+        // GitHub Token
+        github(System.getenv("GITHUB_TOKEN"))
+    }
+
+    modrinthID.set(project.properties["modrinth_id"] as String)
+
+    versionType.set(project.properties["release_type"] as String)
+    changelog.set(file("changelog.md"))
+
+    val modVersion = project.properties["mod_version"] as String
+    projectVersion.set(modVersion)
+    displayName.set("BetaEdit $modVersion")
+
+    gameVersions.set(listOf(project.properties["minecraft_version"] as String))
+
+    setLoaders("fabric", "babric")
+    setCurseEnvironment("client")
+
+    artifact.set(tasks.remapJar)
+
+    disableEmptyJarCheck.set(true)
+
+    val githubRepo = project.properties["github_repo"] as String
+    github {
+        repo("${project.properties["github_repo_owner"] as String}/$githubRepo")
+        tag("$githubRepo-$modVersion")
+        target("master")
+        draft(false)
+    }
+
+    modrinthDepends {
+        required("glass-config-api", "stationapi", "fabric-language-kotlin")
+        embedded("glass-brigadier")
+    }
 }
 
 kotlin {
