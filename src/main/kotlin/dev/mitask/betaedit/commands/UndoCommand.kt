@@ -41,7 +41,7 @@ class UndoCommand : CommandProvider {
         var affected = 0
         val time = measureTimeMillis {
             history.blocks.forEach {
-                if(world.setBlock(it.pos.x, it.pos.y, it.pos.z, it.blockId, it.meta)) affected++
+                if(world.setBlockState(it.pos.x, it.pos.y, it.pos.z, it.blockState, it.meta) != null) affected++
             }
         }
         BetaEdit.tasks.remove(cuboid)

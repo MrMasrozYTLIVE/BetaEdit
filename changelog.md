@@ -1,2 +1,1 @@
-Updated to StationAPI 6.2
-Added //walls command
+Fixed a bug where //undo would ignore block states and only use block metadata.

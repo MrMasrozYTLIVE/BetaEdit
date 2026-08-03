@@ -61,9 +61,11 @@ class ReplaceCommand : CommandProvider {
         BetaEdit.tasks.add(cuboid)
         val time = measureTimeMillis {
             cuboid.forEach { x, y, z ->
-                val blockId = world.getBlockId(x, y, z)
+                val blockState = world.getBlockState(x, y, z)
+                val blockId = blockState.block.id
+
                 if(blockId == fromId) {
-                    history.blocks.add(BlockInfo(Vec3i(x, y, z), world.getBlockId(x, y, z), world.getBlockMeta(x, y, z)))
+                    history.blocks.add(BlockInfo(Vec3i(x, y, z), blockState, world.getBlockMeta(x, y, z)))
                     world.setBlock(x, y, z, toId, 0)
                 }
             }

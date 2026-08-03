@@ -112,11 +112,11 @@ class WallsCommand : CommandProvider {
     }
 
     fun setBlock(x: Int, y: Int, z: Int, block: BlockId, meta: Int? = null, world: World, history: HistoryEdit): Boolean {
-        val prevBlockId = world.getBlockId(x, y, z)
+        val prevBlockState = world.getBlockState(x, y, z)
         val prevBlockMeta = world.getBlockMeta(x, y, z)
 
         if(world.setBlock(x, y, z, block.numericId, meta ?: 0)) {
-            history.blocks.add(BlockInfo(Vec3i(x, y, z), prevBlockId, prevBlockMeta))
+            history.blocks.add(BlockInfo(Vec3i(x, y, z), prevBlockState, prevBlockMeta))
             return true
         }
 
